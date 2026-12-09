@@ -13,3 +13,8 @@ updates:
       - "/"
     schedule:
       interval: "weekly"
+    # A new Ubuntu release changes the system libraries the remote executor's toolchains load
+    # (26.04 dropped libxml2.so.2, NOTELY-651). Move majors by hand, after the synthetics pass.
+    ignore:
+      - dependency-name: "ubuntu"
+        update-types: ["version-update:semver-major"]
