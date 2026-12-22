@@ -6,7 +6,7 @@ RUN apt update -y && apt install -y wget
 RUN wget https://github.com/rui314/mold/releases/download/v2.41.0/mold-2.41.0-x86_64-linux.tar.gz
 RUN tar -xf mold-2.41.0-x86_64-linux.tar.gz
 
-FROM swift:6.4.3@sha256:10df901a5bd38aaffcf9e321bf7370b7cba12dc1d7c4e878bc79f3b074b79ca7
+FROM swift:6.4.4@sha256:59c13ac6d7906b5e6ce9a8c2173c561ff8e21b9a0da3273a4953d880b3c89b1e
 RUN apt update && apt install -y python3 git
 COPY --from=go_install /go/bin/bazelisk /usr/local/bin/bazelisk
 
